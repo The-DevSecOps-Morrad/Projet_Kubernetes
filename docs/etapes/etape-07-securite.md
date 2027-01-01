@@ -9,9 +9,22 @@ La vidéo montre trois faiblesses par défaut :
 2. Un namespace n'isole pas le réseau : tout Pod peut joindre MongoDB, même depuis un autre namespace.
 3. Le compte administrateur a tous les droits : un pipeline compromis prendrait le contrôle du cluster.
 
+## Schéma des trois couches
+
+![Trois couches de sécurité : RBAC, NetworkPolicy, chiffrement etcd](../images/etape-07-securite.svg)
+
+Chaque couche répond à une question différente : **qui peut agir** (RBAC, S1), **qui peut joindre** (NetworkPolicy, S2), **que voit-on si on lit la base** (chiffrement, S3). Les trois sont indépendantes : si une couche est contournée, les deux autres limitent encore les dégâts.
+
 ## Prérequis
-- Étapes 1 à 6 validées.
-- Snapshot `PRE_securite` sur les 3 VM (étape critique : une erreur sur l'API server peut bloquer le cluster).
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étapes 1 à 6 | Validées | Cases cochées dans chaque fiche |
+| Snapshot | `PRE_securite` sur les 3 VM | Gestionnaire de snapshots VMware |
+| Accès | `sudo` sur k8s-cp-01 (fichiers de l'API server) | `sudo -v` |
+| Outils | `etcdctl` disponible (preuve du chiffrement) | `etcdctl version` |
+
+**Attention :** une erreur dans `kube-apiserver.yaml` peut bloquer le cluster. Le snapshot `PRE_securite` est obligatoire.
 
 ## Procédure
 
