@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="460" fill="#FFFFFF"/>
+  <rect width="1200" height="56" fill="#1B2A4A"/>
+  <text x="24" y="36" font-size="22" font-weight="bold" fill="#FFFFFF">Étape 3 - Séquence d'installation du cluster</text>
+  <text x="1176" y="36" font-size="13" fill="#D6DEF0" text-anchor="end">Machines : k8s-cp-01, k8s-w-01, k8s-w-02</text>
+
+  <!-- 1 -->
+  <rect x="30" y="90" width="210" height="190" rx="10" fill="#E8F0FE" stroke="#1B2A4A" stroke-width="2"/>
+  <circle cx="60" cy="116" r="14" fill="#2E7D32"/><text x="60" y="121" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="138" y="121" font-size="14" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Init plan de contrôle</text>
+  <text x="138" y="150" font-size="11" fill="#333" text-anchor="middle">k8s-cp-01 uniquement</text>
+  <text x="138" y="176" font-size="11" fill="#555" text-anchor="middle">kubeadm init</text>
+  <text x="138" y="194" font-size="11" fill="#555" text-anchor="middle">--pod-network-cidr</text>
+  <text x="138" y="212" font-size="11" fill="#555" text-anchor="middle">10.244.0.0/16</text>
+  <text x="138" y="254" font-size="11" fill="#2E7D32" text-anchor="middle">Liaison 6443 (GigaEthernet)</text>
+
+  <!-- 2 -->
+  <rect x="270" y="90" width="210" height="190" rx="10" fill="#FFF3E0" stroke="#1B2A4A" stroke-width="2"/>
+  <circle cx="300" cy="116" r="14" fill="#EF6C00"/><text x="300" y="121" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="378" y="121" font-size="14" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Réseau des Pods</text>
+  <text x="378" y="150" font-size="11" fill="#333" text-anchor="middle">Flannel (manifeste GitHub)</text>
+  <text x="378" y="176" font-size="11" fill="#555" text-anchor="middle">kubectl apply -f</text>
+  <text x="378" y="194" font-size="11" fill="#555" text-anchor="middle">kube-flannel.yml</text>
+  <text x="378" y="254" font-size="11" fill="#EF6C00" text-anchor="middle">Téléchargement (Internet)</text>
+
+  <!-- 3 -->
+  <rect x="510" y="90" width="210" height="190" rx="10" fill="#E8F0FE" stroke="#1B2A4A" stroke-width="2"/>
+  <circle cx="540" cy="116" r="14" fill="#2E7D32"/><text x="540" y="121" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="618" y="121" font-size="14" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Jeton de jonction</text>
+  <text x="618" y="150" font-size="11" fill="#333" text-anchor="middle">kubeadm token create</text>
+  <text x="618" y="168" font-size="11" fill="#333" text-anchor="middle">--print-join-command</text>
+  <text x="618" y="194" font-size="11" fill="#555" text-anchor="middle">Validité 24 h</text>
+  <text x="618" y="254" font-size="11" fill="#2E7D32" text-anchor="middle">Empreinte CA vérifiée</text>
+
+  <!-- 4 -->
+  <rect x="750" y="90" width="210" height="190" rx="10" fill="#E8F8EE" stroke="#1B2A4A" stroke-width="2"/>
+  <circle cx="780" cy="116" r="14" fill="#2E7D32"/><text x="780" y="121" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="858" y="121" font-size="14" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Jonction des workers</text>
+  <text x="858" y="150" font-size="11" fill="#333" text-anchor="middle">k8s-w-01 puis k8s-w-02</text>
+  <text x="858" y="176" font-size="11" fill="#555" text-anchor="middle">sudo kubeadm join</text>
+  <text x="858" y="194" font-size="11" fill="#555" text-anchor="middle">192.168.50.10:6443</text>
+  <text x="858" y="254" font-size="11" fill="#2E7D32" text-anchor="middle">Liaison 10250 (kubelet)</text>
+
+  <!-- 5 -->
+  <rect x="990" y="90" width="180" height="190" rx="10" fill="#FDECEA" stroke="#1B2A4A" stroke-width="2"/>
+  <circle cx="1020" cy="116" r="14" fill="#C62828"/><text x="1020" y="121" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="1080" y="121" font-size="14" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Contrôle</text>
+  <text x="1080" y="150" font-size="11" fill="#333" text-anchor="middle">kubectl get nodes</text>
+  <text x="1080" y="176" font-size="11" fill="#555" text-anchor="middle">3 nœuds Ready</text>
+  <text x="1080" y="194" font-size="11" fill="#555" text-anchor="middle">kube-system Running</text>
+  <text x="1080" y="254" font-size="11" fill="#C62828" text-anchor="middle">Échec : journalctl kubelet</text>
+
+  <!-- Flèches -->
+  <line x1="240" y1="185" x2="270" y2="185" stroke="#1B2A4A" stroke-width="3"/>
+  <line x1="480" y1="185" x2="510" y2="185" stroke="#1B2A4A" stroke-width="3"/>
+  <line x1="720" y1="185" x2="750" y2="185" stroke="#1B2A4A" stroke-width="3"/>
+  <line x1="960" y1="185" x2="990" y2="185" stroke="#1B2A4A" stroke-width="3"/>
+
+  <!-- Tableau de contrôle -->
+  <rect x="30" y="310" width="1140" height="110" rx="8" fill="#FFFFFF" stroke="#1B2A4A"/>
+  <text x="44" y="334" font-size="13" font-weight="bold" fill="#1B2A4A">Tableau de configuration attendu</text>
+  <text x="44" y="358" font-size="12" fill="#333">Nœud           Rôle                    IP               Réseau Pods          Statut attendu</text>
+  <text x="44" y="380" font-size="12" fill="#333">k8s-cp-01      plan de contrôle        192.168.50.10    10.244.0.0/16        Ready</text>
+  <text x="44" y="402" font-size="12" fill="#333">k8s-w-01       worker                  192.168.50.11    10.244.x.0/24        Ready</text>
+  <text x="44" y="418" font-size="12" fill="#333">k8s-w-02       worker                  192.168.50.12    10.244.x.0/24        Ready</text>
+
+  <rect x="0" y="430" width="1200" height="30" fill="#1B2A4A"/>
+  <text x="24" y="450" font-size="12" fill="#FFFFFF">Geneva Institute of Technology - Satom | Projet Kubernetes | Schéma : installation kubeadm</text>
+</svg>
