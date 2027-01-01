@@ -10,10 +10,30 @@ Kubernetes suppose un système prévisible :
 - **containerd** : le moteur qui démarre réellement les conteneurs. Le kubelet lui demande de lancer les images.
 - **kubeadm, kubelet, kubectl** : kubeadm installe le cluster, kubelet tourne sur chaque nœud, kubectl est la commande que nous utilisons.
 
-## Prérequis
-- Étape 1 validée.
-- Système : Ubuntu Server 22.04 ou 24.04 (commandes ci-dessous).
-- Accès `sudo` sur les 3 machines.
+## Prérequis de l'étape
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étape 1 | Validée (ping OK, hosts renseignés) | `ping -c 1 k8s-w-02` |
+| Système | Ubuntu Server 22.04 ou 24.04 à jour | `lsb_release -a` |
+| Accès | `sudo` sur les 3 VM | `sudo -v` |
+| Espace disque | Au moins 10 Go libres | `df -h /` |
+| Internet | Accès à `pkgs.k8s.io` et aux dépôts Ubuntu | `curl -sI https://pkgs.k8s.io \| head -1` |
+
+## Composants installés sur chaque nœud
+
+| Composant | Rôle | Installé à l'étape |
+|---|---|---|
+| containerd | Exécute les conteneurs | B5 |
+| kubelet | Agent du nœud, démarre les Pods | B7 |
+| kubeadm | Installe et joint le cluster | B7 |
+| kubectl | Commande d'administration | B7 (utile surtout sur k8s-cp-01) |
+
+## Schéma de la préparation
+
+![Architecture globale (rappel)](../images/architecture-globale.svg)
+
+Cette étape s'applique aux trois nœuds du bloc **Réseau VMnet7** : le plan de contrôle et les deux workers doivent être strictement identiques.
 
 ## Procédure (à exécuter sur **chacune des 3 VM**)
 
