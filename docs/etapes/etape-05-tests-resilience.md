@@ -6,13 +6,22 @@ Prouver que le cluster répare lui-même ce qui tombe : Pod supprimé, passage �
 ## Pourquoi cette étape
 Une application n'est utile en production que si elle résiste aux pannes. Tester la panne **volontairement**, dans un environnement contrôlé, permet de vérifier la chaîne de réparation avant qu'un incident réel ne la mette à l'épreuve.
 
-## Prérequis
-- Étape 4 validée (MongoDB Running, PVC Bound).
-- Snapshot `PRE_tests-resilience` pris sur les 3 VM.
+## Prérequis de l'étape
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étape 4 | MongoDB Running, PVC Bound | `kubectl -n crash-course get pvc` |
+| Application | Pods webapp présents (1 réplica) | `kubectl -n crash-course get pods -l app=webapp` |
+| Snapshot | `PRE_tests-resilience` sur les 3 VM | Gestionnaire de snapshots |
+| Accès | Port-forward possible depuis k8s-cp-01 | `kubectl version` répond |
+
+## Plan des tests
+
+![Tests de résilience : action, réaction, résultat](../images/etape-05-resilience.svg)
 
 ## Procédure
 
-### E1. Créer une branche et un compte-rendu de test
+### E1. Créer une branche
 ```bash
 cd ~/Projet_Kubernetes
 git checkout main && git pull
