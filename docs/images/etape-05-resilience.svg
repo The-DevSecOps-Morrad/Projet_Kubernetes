@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1200" height="420" fill="#FFFFFF"/>
+  <rect width="1200" height="56" fill="#1B2A4A"/>
+  <text x="24" y="36" font-size="22" font-weight="bold" fill="#FFFFFF">Étape 5 - Tests de résilience : action, réaction, résultat</text>
+  <text x="1176" y="36" font-size="13" fill="#D6DEF0" text-anchor="end">Namespace crash-course</text>
+
+  <!-- Test 1 -->
+  <rect x="30" y="90" width="270" height="230" rx="10" fill="#E8F0FE" stroke="#1B2A4A" stroke-width="2"/>
+  <text x="165" y="118" font-size="15" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Test 1 : 2 réplicas</text>
+  <text x="165" y="146" font-size="12" fill="#333" text-anchor="middle">Action : replicas 1 -> 2</text>
+  <text x="165" y="166" font-size="12" fill="#333" text-anchor="middle">kubectl apply webapp.yaml</text>
+  <text x="165" y="200" font-size="12" fill="#2E7D32" text-anchor="middle">Attendu : 2 Pods 1/1 Ready</text>
+  <text x="165" y="220" font-size="12" fill="#2E7D32" text-anchor="middle">2 endpoints dans webapp</text>
+
+  <!-- Test 2 -->
+  <rect x="330" y="90" width="270" height="230" rx="10" fill="#E8F8EE" stroke="#1B2A4A" stroke-width="2"/>
+  <text x="465" y="118" font-size="15" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Test 2 : Pod supprimé</text>
+  <text x="465" y="146" font-size="12" fill="#333" text-anchor="middle">Action : kubectl delete pod</text>
+  <text x="465" y="166" font-size="12" fill="#333" text-anchor="middle">(un Pod webapp)</text>
+  <text x="465" y="200" font-size="12" fill="#2E7D32" text-anchor="middle">Attendu : nouveau nom de Pod</text>
+  <text x="465" y="220" font-size="12" fill="#2E7D32" text-anchor="middle">Service toujours joignable</text>
+
+  <!-- Test 3 -->
+  <rect x="630" y="90" width="270" height="230" rx="10" fill="#FFF3E0" stroke="#1B2A4A" stroke-width="2"/>
+  <text x="765" y="118" font-size="15" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Test 3 : base arrêtée</text>
+  <text x="765" y="146" font-size="12" fill="#333" text-anchor="middle">Action : scale mongodb 0</text>
+  <text x="765" y="166" font-size="12" fill="#333" text-anchor="middle">(Recreate : pas de double Pod)</text>
+  <text x="765" y="200" font-size="12" fill="#C62828" text-anchor="middle">Attendu : webapp 0/1 Ready</text>
+  <text x="765" y="220" font-size="12" fill="#2E7D32" text-anchor="middle">RESTARTS inchangé</text>
+
+  <!-- Test 4 -->
+  <rect x="930" y="90" width="240" height="230" rx="10" fill="#FDECEA" stroke="#1B2A4A" stroke-width="2"/>
+  <text x="1050" y="118" font-size="15" font-weight="bold" fill="#1B2A4A" text-anchor="middle">Test 4 : base relancée</text>
+  <text x="1050" y="146" font-size="12" fill="#333" text-anchor="middle">Action : scale mongodb 1</text>
+  <text x="1050" y="166" font-size="12" fill="#333" text-anchor="middle">PVC mongo-data réutilisé</text>
+  <text x="1050" y="200" font-size="12" fill="#2E7D32" text-anchor="middle">Attendu : webapp 1/1 Ready</text>
+  <text x="1050" y="220" font-size="12" fill="#2E7D32" text-anchor="middle">Enregistrement toujours là</text>
+
+  <!-- Flèches -->
+  <line x1="300" y1="205" x2="330" y2="205" stroke="#1B2A4A" stroke-width="3"/>
+  <line x1="600" y1="205" x2="630" y2="205" stroke="#1B2A4A" stroke-width="3"/>
+  <line x1="900" y1="205" x2="930" y2="205" stroke="#1B2A4A" stroke-width="3"/>
+
+  <!-- Tableau -->
+  <rect x="30" y="340" width="1140" height="60" rx="8" fill="#FFFFFF" stroke="#1B2A4A"/>
+  <text x="44" y="362" font-size="12" fill="#333">Preuve à consigner : heure, commande, sortie de kubectl get pods, capture de Grafana si disponible.</text>
+  <text x="44" y="384" font-size="12" fill="#333">Pourquoi : un test qui n'est pas consigné ne peut pas être présenté dans le rapport de l'étape 9.</text>
+
+  <rect x="0" y="400" width="1200" height="20" fill="#1B2A4A"/>
+</svg>
