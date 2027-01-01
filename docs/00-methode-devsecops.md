@@ -5,6 +5,12 @@ Construire un cluster Kubernetes à 3 nœuds, y déployer l'application « team-
 
 **Pourquoi ce projet ?** Kubernetes est aujourd'hui le standard pour exécuter des applications en conteneurs. Un DevSecOps doit savoir non seulement l'installer, mais aussi le sécuriser et l'automatiser. Ce projet couvre ces trois aspects dans un environnement contrôlé.
 
+## Vue d'ensemble
+
+![Chronologie des 9 étapes](images/chronologie-etapes.svg)
+
+Avant de commencer, lire le dossier des prérequis : [00b - Prérequis, VM et architecture](00b-prerequis-et-vm.md).
+
 ## Règles de travail (environnement professionnel)
 Chaque étape suit le même cycle. Cette discipline existe pour qu'on puisse toujours revenir en arrière et savoir qui a changé quoi.
 
@@ -26,6 +32,7 @@ Chaque étape suit le même cycle. Cette discipline existe pour qu'on puisse tou
 - Messages de commit : un verbe à l'impératif et le « quoi » (`feat: ajoute le Service webapp`).
 
 ## Sommaire
+- [00b - Prérequis, VM et architecture](00b-prerequis-et-vm.md) : à lire en premier
 - [Étape 1 - Cadrage et réseau](etapes/etape-01-cadrage.md)
 - [Étape 2 - Préparation des nœuds](etapes/etape-02-preparation-noeuds.md)
 - [Étape 3 - Installation du cluster](etapes/etape-03-cluster-kubeadm.md)
