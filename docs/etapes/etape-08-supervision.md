@@ -6,13 +6,25 @@ Voir en temps réel l'état du cluster (nœuds, Pods, CPU, mémoire, redémarrag
 ## Pourquoi cette étape
 Sans supervision, une panne se découvre quand l'utilisateur se plaint. Les métriques permettent de repérer une dérive (mémoire qui monte, redémarrages répétés) avant l'incident. Le DevSecOps inclut l'observabilité : on surveille aussi les résultats de sécurité.
 
+## Architecture de la supervision
+
+![Architecture globale : nœuds, Pods et flux réseau](../images/architecture-globale.svg)
+
+La supervision s'ajoute au-dessus du cluster décrit dans ce schéma : Prometheus interroge les nœuds et les Pods, et Grafana lit Prometheus. Les deux vivent dans le namespace `monitoring`, séparé de `crash-course`.
+
 ## Outils
 - **Prometheus** : collecte les métriques.
 - **Grafana** : affiche les tableaux de bord.
 - **Helm** : gestionnaire de paquets Kubernetes ; il installe l'ensemble en une commande.
 
 ## Prérequis
-- Étape 7 validée. Snapshot `PRE_supervision`.
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étape 7 | Validée (Calico, NetworkPolicy, RBAC) | Case cochée dans `etape-07-securite.md` |
+| Snapshot | `PRE_supervision` sur k8s-cp-01 | Gestionnaire de snapshots VMware |
+| Ressources | Au moins 2 Go de RAM libres sur les workers | `kubectl top nodes` (si metrics-server présent) ou `free -h` |
+| Réseau | Sortie vers `prometheus-community.github.io` | `curl -sI https://prometheus-community.github.io \| head -1` |
 
 ## Procédure
 
