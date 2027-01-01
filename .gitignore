@@ -1,0 +1,11 @@
+# Secrets réels : ne jamais les pousser sur GitHub
+manifests/secret.yaml
+*.secret.yaml
+
+# Configurations d'accès au cluster
+kubeconfig*
+.kube/
+
+# Fichiers temporaires
+*.swp
+*.log
