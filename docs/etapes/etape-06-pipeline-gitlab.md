@@ -11,11 +11,24 @@ C'est le cœur du DevSecOps : la sécurité est intégrée au pipeline, pas ajou
 - **Nexus** : dépôt central des images validées.
 - **Déploiement automatisé** : le cluster ne reçoit que des images passées par le pipeline.
 
+## Schéma du flux CI/CD
+
+![Flux CI/CD : du commit au déploiement](../images/flux-cicd.svg)
+
+Ce schéma montre le chemin suivi par un commit : le développeur pousse, GitLab CI construit et analyse, Nexus reçoit l'image validée, et seul le job `deploy-k8s` touche le cluster. En cas d'échec d'une analyse, le pipeline s'arrête et le code revient au développeur.
+
 ## Prérequis
 - Accès au GitLab de la Software Factory et à son projet.
 - Un **GitLab Runner** capable d'exécuter Docker (mode « docker » ou « docker-in-docker »).
 - Nexus accessible depuis le runner, avec un compte de publication.
 - Étape 5 validée.
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Runner | En ligne, mode Docker | GitLab : Settings > CI/CD > Runners |
+| Nexus | Joignable depuis le runner | `curl -sI http://<NEXUS_REGISTRY>/v2/` |
+| Réseau | Runner vers cluster (port 6443) | `nc -zv k8s-cp-01 6443` depuis le runner |
+| Étape 5 | Validée | Case cochée dans `etape-05-tests-resilience.md` |
 
 ## Procédure
 
@@ -34,14 +47,15 @@ Le pipeline ne doit **jamais** recevoir le compte administrateur du cluster. Nou
 
 Voir la création du compte dans `etape-07-securite.md`, section S1.
 
-### F4. Ajouter la variable GitLab
+### F4. Ajouter les variables GitLab
 Dans GitLab : **Settings > CI/CD > Variables > Add variable**.
-| Clé | Type | Valeur | Options |
-|---|---|---|---|
-| `KUBECONFIG_FILE` | File | contenu du kubeconfig de `ci-deployer` | Masked (impossible pour la variable de type File, garder protégée), Protected |
-| `NEXUS_REGISTRY` | Variable | `nexus.exemple.local:8082` (adresse réelle du Nexus) | Protected |
-| `NEXUS_USER` | Variable | compte de publication Nexus | Protected |
-| `NEXUS_PASSWORD` | Variable | mot de passe Nexus | Masked, Protected |
+
+| Clé | Type | Valeur | Options cochées | Pourquoi ces options |
+|---|---|---|---|---|
+| `KUBECONFIG_FILE` | File | contenu du kubeconfig de `ci-deployer` | Protected | Type File : GitLab écrit la valeur dans un fichier temporaire. L'option Masked n'est pas disponible pour ce type. La protection suffit ici. |
+| `NEXUS_REGISTRY` | Variable | `nexus.exemple.local:8082` (adresse réelle du Nexus) | Protected | Adresse non secrète, limitée aux branches protégées |
+| `NEXUS_USER` | Variable | compte de publication Nexus | Protected | Identifiant de publication |
+| `NEXUS_PASSWORD` | Variable | mot de passe Nexus | Masked, Protected | Secret : masqué dans les journaux du pipeline |
 
 **Pourquoi :** les variables protégées ne sont disponibles que sur les branches protégées (`main`). Les variables masquées n'apparaissent jamais dans les journaux du pipeline.
 
