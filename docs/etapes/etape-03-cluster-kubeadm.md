@@ -6,13 +6,23 @@ Créer un cluster avec 1 plan de contrôle (`k8s-cp-01`) et 2 workers (`k8s-w-01
 ## Pourquoi cette étape
 Le plan de contrôle prend les décisions (où démarrer un Pod, quel état garder). Les workers exécutent réellement les conteneurs. Séparer les deux rôles permet de garder le plan de contrôle stable même si un worker tombe.
 
+## Prérequis de l'étape
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étape 2 | Validée sur les 3 VM | `kubeadm version -o short` |
+| Snapshots | `REF_noeuds-prets` sur les 3 VM | Gestionnaire de snapshots |
+| Ports | 6443 (API), 10250 (kubelet) joignables entre nœuds | `nc -zv k8s-cp-01 6443` depuis un worker |
+| Réseau des Pods | `10.244.0.0/16` réservé, non utilisé sur le LAN | `ip route` ne doit pas contenir `10.244.` |
+
+## Procédure pas à pas en images
+
+![Séquence d'installation kubeadm](../images/etape-03-kubeadm.svg)
+
 ## Choix technique : réseau des Pods
 Nous utilisons **Flannel** pour la première mise en route, car il est simple. **Attention :** Flannel n'applique pas les NetworkPolicies. Pour l'étape 7 (sécurité), il faudra passer à **Calico** ; la procédure est décrite dans `etape-07-securite.md`.
 
 Le réseau des Pods doit être `10.244.0.0/16` (valeur attendue par Flannel).
-
-## Prérequis
-- Étapes 1 et 2 validées et snapshots `REF_noeuds-prets` pris.
 
 ## Procédure
 
