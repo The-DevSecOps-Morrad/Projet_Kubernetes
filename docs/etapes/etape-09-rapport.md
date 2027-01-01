@@ -2,6 +2,16 @@
 
 Copier ce modèle pour chaque étape (`docs/rapports/rapport-etape-0X.md`) puis le remplir. Un rapport sans preuve (sortie de commande, capture, lien de pull request) n'est pas valide.
 
+## Vue d'ensemble pour le rapport final
+
+![Chronologie des 9 étapes](../images/chronologie-etapes.svg)
+
+Le rapport final suit cette chronologie : chaque bloc doit renvoyer vers son rapport d'étape et sa pull request.
+
+![Architecture globale de référence](../images/architecture-globale.svg)
+
+Le schéma ci-dessus est à reprendre dans la section 1 du rapport final, avec les adresses réelles de votre lab.
+
 ## 1. Identification
 - Projet : Projet Kubernetes (GIT / Software Factory)
 - Étape : X - nom de l'étape
