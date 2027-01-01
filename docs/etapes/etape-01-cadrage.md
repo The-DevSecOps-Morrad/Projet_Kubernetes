@@ -6,6 +6,21 @@ Vérifier que les 3 machines virtuelles se voient entre elles, avec des noms et 
 ## Pourquoi cette étape
 Kubernetes s'appuie entièrement sur le réseau : si un nœud ne joint pas un autre, le cluster ne se forme pas. Une erreur de réseau découverte à l'étape 3 coûte beaucoup plus de temps qu'une vérification faite ici.
 
+## Architecture de référence
+
+![Architecture globale du lab](../images/architecture-globale.svg)
+
+Cette étape ne touche que le bloc **VMnet7** du schéma : les liaisons 1 et 2 doivent fonctionner avant toute installation.
+
+## Prérequis de l'étape
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Snapshots `CHG-K8S-001` | Présents sur les 3 VM | Gestionnaire de snapshots VMware |
+| Machines | `k8s-cp-01`, `k8s-w-01`, `k8s-w-02` allumées | Console VMware |
+| Réseau | VMnet7 actif, DHCP avec réservations | `ip -4 addr show` |
+| Compte | `sudo` sur les 3 VM | `sudo -v` |
+
 ## Machines concernées
 | Nom | Rôle | Adresse (à remplacer par la vôtre) |
 |---|---|---|
@@ -77,7 +92,6 @@ ping -c 3 k8s-cp-01
 ping -c 3 k8s-w-01
 ping -c 3 k8s-w-02
 ```
-(ne pas lancer la commande vers soi-même avec un résultat bloquant : un ping vers le nom de la machine courante doit aussi répondre.)
 
 Résultat attendu : `3 packets transmitted, 3 received, 0% packet loss`.
 
