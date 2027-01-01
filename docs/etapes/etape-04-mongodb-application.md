@@ -11,9 +11,20 @@ C'est le cœur de la vidéo : on décrit l'état voulu dans des fichiers YAML, p
 - **mongodb** : la base et son stockage persistant.
 - **webapp** : l'application, qui n'est prête que lorsque MongoDB répond.
 
-## Prérequis
-- Étape 3 validée (`kubectl get nodes` : 3 nœuds Ready).
-- Image `team-directory:1.0` disponible sur les workers. Si elle n'existe pas encore, l'étape 6 (pipeline) la produira : on déploiera alors MongoDB seul, et `webapp` restera en attente.
+## Prérequis de l'étape
+
+| Élément | Attendu | Vérification |
+|---|---|---|
+| Étape 3 | 3 nœuds `Ready` | `kubectl get nodes` |
+| Dépôt | Cloné sur k8s-cp-01 | `ls ~/Projet_Kubernetes` |
+| Image applicative | `team-directory:1.0` sur les workers, **ou** MongoDB seul si l'image n'existe pas encore (elle sera produite à l'étape 6) | `sudo crictl images \| grep team-directory` |
+| Espace disque | 1 Go libre pour le PVC sur le nœud qui héberge MongoDB | `df -h` |
+
+## Architecture de l'application
+
+![Architecture globale : Pods, Services et stockage](../images/architecture-globale.svg)
+
+Dans ce schéma, cette étape crée le bloc **Pod mongodb** et le bloc **Pod webapp** sur les workers, avec le PVC `mongo-data` et la liaison 4 vers le stockage.
 
 ## Procédure
 
@@ -74,7 +85,6 @@ kubectl -n crash-course get events --sort-by=.lastTimestamp
 **Pourquoi ces commandes :** `describe` donne la cause (image introuvable, volume non monté), `logs` donne le message de MongoDB, `events` donne l'historique récent du namespace.
 
 ### D7. Vérifier la communication interne
-Lancer un client temporaire dans le namespace et joindre la base par son nom de Service :
 ```bash
 kubectl -n crash-course run test-dns --rm -it --image=busybox:1.36 --restart=Never -- nslookup mongodb
 ```
